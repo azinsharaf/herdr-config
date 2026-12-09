@@ -44,7 +44,6 @@
     "hx-square": {
       "pane_gaps": "16",
       "focus_border": "2",
-      "transparent_gaps": "100",
       "tab_bar": false
     }
   }
