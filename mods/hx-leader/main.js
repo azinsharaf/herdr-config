@@ -12,11 +12,23 @@ import LABELS from "./labels.js";
 export default class Leader extends View {
   init(_props, cx) {
     this.path = []; // open groups, e.g. ["t"]
+    this.cfg = { ...config };      // defaults from config.js, overridden by settings.json
+    this.labels = { groups: { ...LABELS.groups }, actions: { ...LABELS.actions } };
     this.winH = 0; // window height in design px; 0 until window.json is read
     cx.spawn(async (cx) => {
       try {
         const w = JSON.parse(await readTextFile(appHome() + "/window.json"));
-        this.winH = w.bounds[3] / (settings().zoom || 1) / (config.dpi || 1);
+        const dpi = this.cfg.dpi || 1;
+        this.winH = w.bounds[3] / (settings().zoom || 1) / dpi;
+      } catch {}
+      try {
+        // User choices: settings.json -> "hx_leader": { "position": "right", "labels": { "actions": {...}, "groups": {...} } }
+        const u = JSON.parse(await readTextFile(appHome() + "/settings.json")).hx_leader ?? {};
+        const { labels, ...rest } = u;
+        Object.assign(this.cfg, rest);
+        if (labels?.groups) Object.assign(this.labels.groups, labels.groups);
+        if (labels?.actions) Object.assign(this.labels.actions, labels.actions);
+        if (rest.dpi) this.winH = this.winH * (config.dpi || 1) / rest.dpi;
       } catch {}
       cx.notify();
     });
@@ -97,7 +109,7 @@ export default class Leader extends View {
   rows(t) {
     return this.entries().map((x) => {
       const g = x.group;
-      const label = g ? "+" + (LABELS.groups[[...this.path, x.tok].join(" ")] ?? "group") : x.label ?? LABELS.actions[x.action] ?? x.action;
+      const label = g ? "+" + (this.labels.groups[[...this.path, x.tok].join(" ")] ?? "group") : x.label ?? this.labels.actions[x.action] ?? x.action;
       return h_flex().gap(10)
         .child(div().w(34).text_color(g ? t.ansi5 : t.accent).font_semibold().child(this.prettyKey(x.tok)))
         .child(div().text_color(g ? t.ansi5 : t.foreground).child(label));
@@ -106,7 +118,7 @@ export default class Leader extends View {
 
   render() {
     const t = theme();
-    const { position, margin, width } = config;
+    const { position, margin, width } = this.cfg;
     const box = v_flex()
       .w(width)
       .p(12)

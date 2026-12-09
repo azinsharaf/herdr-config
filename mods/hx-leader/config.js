@@ -1,4 +1,5 @@
-// hx-leader settings. Edit and save; the mod reloads.
+// hx-leader DEFAULTS. Don't edit this file: updates overwrite it.
+// Override any value in settings.json: "hx_leader": { "position": "right", "width": 420 }
 export default {
   // "bottom" (centered at the bottom, like tmux/which-key.nvim),
   // "bottom-right" (bottom right corner, like LazyVim's which-key),
