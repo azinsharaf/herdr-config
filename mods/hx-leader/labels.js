@@ -16,7 +16,7 @@ export default {
     "pane.close": "close pane", "pane.zoom": "zoom pane",
     "tab.new": "new tab", "tab.next": "next tab", "tab.prev": "prev tab", "tab.rename": "rename tab", "tab.close": "close tab",
     "terminal.search": "search", "app.palette": "palette", "app.help": "help",
-    "terminal.send_key:ctrl-a": "send ctrl-a", "mod.open:picker": "jump",
+    "terminal.send_key:ctrl-a": "send ctrl-a", "mod.open:hx-jumper": "jump",
     "pane.resize:left": "left", "pane.resize:down": "down", "pane.resize:up": "up", "pane.resize:right": "right",
     "pane.swap:left": "left", "pane.swap:down": "down", "pane.swap:up": "up", "pane.swap:right": "right",
     "space.new": "new", "space.rename": "rename", "space.close": "close", "space.next": "next", "space.prev": "prev",

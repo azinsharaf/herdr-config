@@ -19,7 +19,7 @@
     ":": "app.palette",
     "a": "terminal.send_key:ctrl-a",
     "?": "app.help",
-    "f": "mod.open:picker",
+    "f": "mod.open:hx-jumper",
     "1": "tab.select:1",
     "2": "tab.select:2",
     "3": "tab.select:3",
