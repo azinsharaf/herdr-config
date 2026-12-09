@@ -534,6 +534,12 @@
                 "background": "#0b102440"
               }
             }
+          },
+          "spaces": {
+            "background": "#0b102490"
+          },
+          "agents": {
+            "background": "#0b102490"
           }
         },
         "wallpaper": {
@@ -556,6 +562,12 @@
                 "background": "#0b102440"
               }
             }
+          },
+          "spaces": {
+            "background": "#0b102490"
+          },
+          "agents": {
+            "background": "#0b102490"
           }
         },
         "blurred": {
@@ -578,6 +590,12 @@
                 "background": "#0b102440"
               }
             }
+          },
+          "spaces": {
+            "background": "#0b102490"
+          },
+          "agents": {
+            "background": "#0b102490"
           }
         }
       }
