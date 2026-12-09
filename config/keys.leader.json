@@ -2,7 +2,7 @@
   "global": {
     "ctrl-a": "mod.open:hx-leader"
   },
-  "mod:hx-leader": {
+  "mod:hx-leader-keys": {
     "h": "pane.go:left",
     "j": "pane.go:down",
     "k": "pane.go:up",

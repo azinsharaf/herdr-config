@@ -1,6 +1,11 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { theme, props, closeOverlay, settings, appHome, readTextFile, keys } from "herdr";
+import { theme, props, closeOverlay, settings, appHome, readTextFile, keys, commands, run } from "herdr";
+
+// Bindings live in keys.json under this section. The mod name is deliberately one that
+// never has the keyboard, so Herdr stores and lists them but never runs them itself:
+// this mod runs them (that is what lets it close the menu afterwards).
+const SECTION = "mod:hx-leader-keys";
 import config from "./config.js";
 import LABELS from "./labels.js";
 
@@ -26,7 +31,7 @@ export default class Leader extends View {
 
   // Bindings of this mod's section in keys.json, as token lists: "t b" -> ["t","b"].
   bindings() {
-    return keys().filter((b) => b.section === "mod:hx-leader").map((b) => ({ toks: b.keys.split(/\s+/), action: b.action }));
+    return keys().filter((b) => b.section === SECTION).map((b) => ({ toks: b.keys.split(/\s+/), action: b.action }));
   }
 
   // The entries at the current level: leaves and groups, collapsing 1..9 style runs.
@@ -48,7 +53,7 @@ export default class Leader extends View {
         const toks = digits.map((d) => d.tok).sort();
         const first = out.indexOf(digits[0]);
         const rest = out.filter((e) => !digits.includes(e));
-        rest.splice(Math.min(first, rest.length), 0, { tok: `${toks[0]}-${toks[toks.length - 1]}`, label: `go to ${base.split(".")[0]}`, range: toks });
+        rest.splice(Math.min(first, rest.length), 0, { tok: `${toks[0]}-${toks[toks.length - 1]}`, label: `go to ${base.split(".")[0]}`, range: toks, actions: Object.fromEntries(digits.map((d) => [d.tok, d.action])) });
         return [...rest.filter((e) => !e.group), ...rest.filter((e) => e.group)];
       }
     }
@@ -69,11 +74,24 @@ export default class Leader extends View {
     const hit = this.entries().find((x) => x.tok === ks || (x.range && x.range.includes(ks)));
     if (!hit) return cx.stop_propagation(); // not bound here: swallow it
     if (hit.group) {
-      this.path.push(ks); // keys.json's own sequence handling carries on from here
+      this.path.push(ks);
       return cx.notify();
     }
-    // A complete binding: keys.json runs it natively (we don't stop the key). Close just after.
-    cx.timer.after(60, () => this.close());
+    this.close();
+    this.exec(hit.action ?? hit.actions?.[ks]);
+  }
+
+  // "pane.go:left" -> run("pane.go", { direction: "left" }): the value fills the first argument.
+  exec(action) {
+    if (!action) return;
+    const i = action.indexOf(":");
+    const name = i < 0 ? action : action.slice(0, i);
+    if (i < 0) return run(name, {});
+    const arg = commands().find((c) => c.name === name)?.args[0]?.name;
+    if (!arg) return;
+    let v = action.slice(i + 1);
+    if (/^-?\d+$/.test(v) && ["index", "px", "by", "lines", "pages"].includes(arg)) v = Number(v);
+    run(name, { [arg]: v });
   }
 
   rows(t) {
