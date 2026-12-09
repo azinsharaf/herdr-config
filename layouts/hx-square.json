@@ -442,7 +442,7 @@
     "backdrop": {
       "kind": "choice",
       "label": "Backdrop",
-      "description": "Picture behind see-through panes. Wallpaper uses ~/.config/herdr-app/backgrounds/wallpaper.jpg (add your own). Light dark tint over the backdrop.",
+      "description": "Picture behind see-through panes. Wallpaper uses ~/.config/herdr-app/backgrounds/wallpaper.jpg (add your own). Light dark tint over the backdrop. Blurred uses backgrounds/wallpaper-blur.jpg.",
       "default": "off",
       "choices": [
         {
@@ -456,6 +456,10 @@
         {
           "value": "wallpaper",
           "label": "Wallpaper"
+        },
+        {
+          "value": "blurred",
+          "label": "Blurred wallpaper"
         }
       ],
       "set": {
@@ -488,6 +492,28 @@
           "root": {
             "background": {
               "image": "backgrounds/wallpaper.jpg",
+              "fit": "cover"
+            }
+          },
+          "work": {
+            "background": "#0b102460"
+          },
+          "sheet": {
+            "background": null
+          },
+          "main": {
+            "background": null,
+            "content": {
+              "pane": {
+                "background": "#0b102440"
+              }
+            }
+          }
+        },
+        "blurred": {
+          "root": {
+            "background": {
+              "image": "backgrounds/wallpaper-blur.jpg",
               "fit": "cover"
             }
           },
