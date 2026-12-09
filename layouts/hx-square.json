@@ -442,7 +442,7 @@
     "backdrop": {
       "kind": "choice",
       "label": "Backdrop",
-      "description": "Picture behind see-through panes. Wallpaper uses ~/.config/herdr-app/backgrounds/wallpaper.jpg (add your own). Gaps and panes get a dark tint.",
+      "description": "Picture behind see-through panes. Wallpaper uses ~/.config/herdr-app/backgrounds/wallpaper.jpg (add your own). Panes get a dark tint; gaps show the backdrop.",
       "default": "off",
       "choices": [
         {
@@ -470,7 +470,7 @@
             }
           },
           "work": {
-            "background": "#0b1024a0"
+            "background": null
           },
           "sheet": {
             "background": null
@@ -479,7 +479,7 @@
             "background": null,
             "content": {
               "pane": {
-                "background": null
+                "background": "#0b1024c0"
               }
             }
           }
@@ -492,7 +492,7 @@
             }
           },
           "work": {
-            "background": "#0b1024a0"
+            "background": null
           },
           "sheet": {
             "background": null
@@ -501,7 +501,7 @@
             "background": null,
             "content": {
               "pane": {
-                "background": null
+                "background": "#0b1024c0"
               }
             }
           }
