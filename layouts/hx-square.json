@@ -442,7 +442,7 @@
     "backdrop": {
       "kind": "choice",
       "label": "Backdrop",
-      "description": "Picture behind see-through panes. Wallpaper uses ~/.config/herdr-app/backgrounds/wallpaper.jpg (add your own). Panes get a dark tint; gaps show the backdrop.",
+      "description": "Picture behind see-through panes. Wallpaper uses ~/.config/herdr-app/backgrounds/wallpaper.jpg (add your own). Light dark tint over the backdrop.",
       "default": "off",
       "choices": [
         {
@@ -470,7 +470,7 @@
             }
           },
           "work": {
-            "background": null
+            "background": "#0b102460"
           },
           "sheet": {
             "background": null
@@ -479,7 +479,7 @@
             "background": null,
             "content": {
               "pane": {
-                "background": "#0b1024c0"
+                "background": "#0b102440"
               }
             }
           }
@@ -492,7 +492,7 @@
             }
           },
           "work": {
-            "background": null
+            "background": "#0b102460"
           },
           "sheet": {
             "background": null
@@ -501,7 +501,7 @@
             "background": null,
             "content": {
               "pane": {
-                "background": "#0b1024c0"
+                "background": "#0b102440"
               }
             }
           }
@@ -745,5 +745,5 @@
     }
   ],
   "title": "Herdr Square",
-  "terminal_opacity": 0.65
+  "terminal_opacity": 0.5
 }
