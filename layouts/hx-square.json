@@ -2,6 +2,19 @@
   "id": "root",
   "type": "row",
   "options": {
+    "tab_bar": {
+      "kind": "switch",
+      "label": "Tab bar",
+      "description": "Show the tab bar and window buttons. Off hides them (use ctrl-a t t to peek).",
+      "default": false,
+      "set": {
+        "on": {
+          "tabs": {
+            "hidden": false
+          }
+        }
+      }
+    },
     "pane_gaps": {
       "kind": "choice",
       "label": "Pane gaps",
@@ -457,7 +470,8 @@
           "window_drag": true,
           "content": {
             "mod": "sheet-tabs"
-          }
+          },
+          "hidden": true
         },
         {
           "id": "work-top",
