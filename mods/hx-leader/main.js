@@ -87,6 +87,7 @@ export default class Leader extends View {
   }
 
   prettyKey(tok) {
+    if (tok === "space") return "SPC";
     const m = tok.match(/^shift-(.)$/);
     return m ? m[1].toUpperCase() : tok;
   }
