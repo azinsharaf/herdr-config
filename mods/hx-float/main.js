@@ -36,7 +36,8 @@ export default class Float extends View {
       if (r.code !== 0) throw new Error((r.stderr || r.stdout || "hc run failed").trim().split("\n")[0]);
       const terminal = JSON.parse(r.stdout).address;
       openOverlay({
-        kind: "window",
+        kind: "dialog",
+        modal: true,
         frame: "none",
         width: app.width ?? cfg.width,
         height: app.height ?? cfg.height,
@@ -45,15 +46,11 @@ export default class Float extends View {
           border: { width: 1, color: "accent" },
           children: [
             { type: "block", size: { px: 26 }, content: { mod: "hx-float", props: { role: "bar", terminal, title: app.title ?? p.app } } },
-            { type: "block", content: { terminal } },
+            { id: "hx-float-term", type: "block", content: { terminal } },
           ],
         },
       });
       // A window doesn't take the keyboard when it opens: hand it to the terminal.
-      for (const ms of [150, 400]) {
-        await cx.sleep(ms);
-        run("pane.focus", { terminal });
-      }
     } catch (e) {
       notify({ title: "Float failed", body: String(e.message ?? e), level: "error" });
     }
