@@ -2,7 +2,7 @@
 // layouts and commands. Telescope-like: square, monospace, keyboard first.
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input } from "gpui-base";
-import { agents, spaces, panes, layouts, commands, run, theme, settings, props, closeOverlay, appHome, readTextFile } from "herdr";
+import { agents, spaces, panes, layouts, commands, keys, run, theme, settings, props, closeOverlay, appHome, readTextFile } from "herdr";
 import config from "./config.js";
 
 const ORDER = ["space", "tab", "agent", "pane", "panel", "layout", "cmd"];
@@ -30,11 +30,40 @@ function items() {
     out.push({ kind: "panel", label: `toggle ${name}`, detail: "", acts: [["layout.toggle", { id }]] });
   }
   for (const n of layouts()) out.push({ kind: "layout", label: n, detail: "switch layout", acts: [["layout.switch", { name: n }]] });
-  for (const c of commands()) {
-    if (c.args.some((a) => a.required)) continue;
+  const cmds = commands();
+  const have = new Set();
+  // Everything bound in keys.json, with arguments ("pane.split right"), showing its key.
+  const bound = new Map();
+  for (const b of keys()) {
+    const act = parseAction(b.action, cmds);
+    if (!act) continue;
+    if (!bound.has(b.action)) bound.set(b.action, { act, chords: [] });
+    bound.get(b.action).chords.push((b.section === "mod:hx-leader-keys" ? "ctrl-a " : "") + b.keys);
+  }
+  for (const [action, { act, chords }] of bound) {
+    have.add(action);
+    out.push({ kind: "cmd", label: action.replace(":", " "), detail: chords.slice(0, 2).join("  "), acts: [act] });
+  }
+  // Every command that needs no arguments.
+  for (const c of cmds) {
+    if (have.has(c.name) || c.args.some((a) => a.required)) continue;
     out.push({ kind: "cmd", label: c.name, detail: c.about ?? "", acts: [[c.name, {}]] });
   }
   return out;
+}
+
+// "pane.split:right" -> ["pane.split", { direction: "right" }]; null if it isn't an app command.
+function parseAction(action, cmds) {
+  const i = action.indexOf(":");
+  const name = i < 0 ? action : action.slice(0, i);
+  const c = cmds.find((x) => x.name === name);
+  if (!c) return null;
+  if (i < 0) return c.args.some((a) => a.required) ? null : [name, {}];
+  const arg = c.args[0]?.name;
+  if (!arg) return null;
+  let v = action.slice(i + 1);
+  if (/^-?\d+$/.test(v) && ["index", "px", "by", "lines", "pages"].includes(arg)) v = Number(v);
+  return [name, { [arg]: v }];
 }
 
 // Each space-separated word must match: a substring scores best (earlier is better),
