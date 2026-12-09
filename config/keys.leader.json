@@ -52,6 +52,8 @@
     "m l": "pane.swap:right",
     "o g": "hx-float.lazygit",
     "o y": "hx-float.yazi",
-    "o t": "hx-float.shell"
+    "o t": "hx-float.shell",
+    "s l": "pane.split:right",
+    "s j": "pane.split:down"
   }
 }
