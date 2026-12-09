@@ -1,6 +1,6 @@
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex } from "gpui-base";
-import { theme, props, closeOverlay, settings, appHome, readTextFile, keys, commands, run } from "herdr";
+import { theme, props, closeOverlay, settings, appHome, readTextFile, keys, commands, run, openOverlay } from "herdr";
 
 // Bindings live in keys.json under this section. The mod name is deliberately one that
 // never has the keyboard, so Herdr stores and lists them but never runs them itself:
@@ -8,6 +8,11 @@ import { theme, props, closeOverlay, settings, appHome, readTextFile, keys, comm
 const SECTION = "mod:hx-leader-keys";
 import config from "./config.js";
 import LABELS from "./labels.js";
+
+// Opens a floating terminal (mods/hx-float): an invisible launcher starts the program and the window.
+function openFloat(app) {
+  openOverlay({ mod: "hx-float", kind: "popup", frame: "none", width: 2, height: 2, at: { x: 0, y: 0 }, props: { app } });
+}
 
 export default class Leader extends View {
   init(_props, cx) {
@@ -111,6 +116,7 @@ export default class Leader extends View {
   // "pane.go:left" -> run("pane.go", { direction: "left" }): the value fills the first argument.
   exec(action) {
     if (!action) return;
+    if (action.startsWith("hx-float.")) return openFloat(action.slice(9)); // a floating terminal, see hx-float
     const i = action.indexOf(":");
     const name = i < 0 ? action : action.slice(0, i);
     if (i < 0) return run(name, {});
@@ -124,7 +130,7 @@ export default class Leader extends View {
   rows(t) {
     return this.entries().map((x) => {
       const g = x.group;
-      const label = g ? "+" + (this.labels.groups[[...this.path, x.tok].join(" ")] ?? "group") : x.label ?? this.labels.actions[x.action] ?? x.action;
+      const label = g ? "+" + (this.labels.groups[[...this.path, x.tok].join(" ")] ?? "group") : x.label ?? this.labels.actions[x.action] ?? (x.action.startsWith("hx-float.") ? x.action.slice(9) : x.action);
       return h_flex().gap(10)
         .child(div().w(34).text_color(g ? t.ansi5 : t.accent).font_semibold().child(this.prettyKey(x.tok)))
         .child(div().text_color(g ? t.ansi5 : t.foreground).child(label));

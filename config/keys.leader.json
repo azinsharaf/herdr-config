@@ -49,6 +49,9 @@
     "r k": "pane.resize:up",
     "m k": "pane.swap:up",
     "r l": "pane.resize:right",
-    "m l": "pane.swap:right"
+    "m l": "pane.swap:right",
+    "o g": "hx-float.lazygit",
+    "o y": "hx-float.yazi",
+    "o t": "hx-float.shell"
   }
 }

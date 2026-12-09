@@ -2,7 +2,7 @@
 // layouts and commands. Telescope-like: square, monospace, keyboard first.
 import { View, div } from "gpui-kit";
 import { v_flex, h_flex, InputState, Input } from "gpui-base";
-import { agents, spaces, panes, layouts, commands, keys, run, theme, settings, props, closeOverlay, appHome, readTextFile } from "herdr";
+import { agents, spaces, panes, layouts, commands, keys, run, openOverlay, theme, settings, props, closeOverlay, appHome, readTextFile } from "herdr";
 import config from "./config.js";
 
 const ORDER = ["space", "tab", "agent", "pane", "panel", "layout", "cmd"];
@@ -54,6 +54,7 @@ function items() {
 
 // "pane.split:right" -> ["pane.split", { direction: "right" }]; null if it isn't an app command.
 function parseAction(action, cmds) {
+  if (action.startsWith("hx-float.")) return ["@float", { app: action.slice(9) }];
   const i = action.indexOf(":");
   const name = i < 0 ? action : action.slice(0, i);
   const c = cmds.find((x) => x.name === name);
@@ -135,7 +136,10 @@ export default class Jumper extends View {
   go(item) {
     if (!item) return;
     this.close();
-    for (const [name, args] of item.acts) run(name, args);
+    for (const [name, args] of item.acts) {
+      if (name === "@float") openOverlay({ mod: "hx-float", kind: "popup", frame: "none", width: 2, height: 2, at: { x: 0, y: 0 }, props: { app: args.app } });
+      else run(name, args);
+    }
   }
 
   render() {
