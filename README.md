@@ -10,7 +10,7 @@ leader key menu. Works on Windows and Linux.
 ## Configure (nothing here is overwritten by updates)
 - **Layout `hx-square`:** Settings > Look (Pane gaps, Tab bar, ...).
 - **Menu keys:** `keys.json`, section `"mod:hx-leader-keys"`. Add a line, it shows in the menu.
-- **Menu look and labels:** `settings.json`:
+- **Menu, jumper and float settings:** `settings.json` (`hx_leader`, `hx_jumper`, `hx_float`; see `config/settings.leader.json`). Example:
   ```json
   { "hx_leader": {
       "position": "bottom-right",

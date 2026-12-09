@@ -4,6 +4,37 @@
     "margin": 24,
     "width": 360,
     "dpi": 1,
-    "labels": { "actions": {}, "groups": {} }
+    "labels": {
+      "actions": {},
+      "groups": {}
+    }
+  },
+  "hx_jumper": {
+    "modal": true,
+    "start": "insert",
+    "rows": 14,
+    "hide": [
+      "app.reset"
+    ]
+  },
+  "hx_float": {
+    "apps": {
+      "lazygit": {
+        "argv": [
+          "lazygit"
+        ],
+        "title": "lazygit"
+      },
+      "yazi": {
+        "argv": [
+          "yazi"
+        ],
+        "title": "yazi"
+      },
+      "shell": {
+        "argv": [],
+        "title": "shell"
+      }
+    }
   }
 }
