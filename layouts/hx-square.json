@@ -397,7 +397,7 @@
     "tab_bar": {
       "kind": "switch",
       "label": "Tab bar",
-      "description": "Show the tab bar and window buttons. Off hides them (use ctrl-a t t to peek).",
+      "description": "Show the tab bar and window buttons. Off hides them (use ctrl-a u t to peek).",
       "default": false,
       "set": {
         "on": {
