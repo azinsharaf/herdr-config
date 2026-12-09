@@ -60,9 +60,9 @@
           },
           "sheet-left-margin": {
             "size": {
-              "px": 8
+              "px": 0
             },
-            "hidden": false
+            "hidden": true
           },
           "sheet-right-margin": {
             "size": {
@@ -72,14 +72,14 @@
           "sidebar": {
             "padding": [
               0,
-              4
+              8
             ]
           },
           "sidebar-lists": {
-            "gap": 4,
+            "gap": 8,
             "divider": null,
             "padding": [
-              4,
+              8,
               0
             ]
           },
@@ -128,9 +128,9 @@
           },
           "sheet-left-margin": {
             "size": {
-              "px": 12
+              "px": 0
             },
-            "hidden": false
+            "hidden": true
           },
           "sheet-right-margin": {
             "size": {
@@ -140,14 +140,14 @@
           "sidebar": {
             "padding": [
               0,
-              6
+              12
             ]
           },
           "sidebar-lists": {
-            "gap": 6,
+            "gap": 12,
             "divider": null,
             "padding": [
-              6,
+              12,
               0
             ]
           },
@@ -196,9 +196,9 @@
           },
           "sheet-left-margin": {
             "size": {
-              "px": 16
+              "px": 0
             },
-            "hidden": false
+            "hidden": true
           },
           "sheet-right-margin": {
             "size": {
@@ -208,14 +208,14 @@
           "sidebar": {
             "padding": [
               0,
-              8
+              16
             ]
           },
           "sidebar-lists": {
-            "gap": 8,
+            "gap": 16,
             "divider": null,
             "padding": [
-              8,
+              16,
               0
             ]
           },
@@ -264,9 +264,9 @@
           },
           "sheet-left-margin": {
             "size": {
-              "px": 24
+              "px": 0
             },
-            "hidden": false
+            "hidden": true
           },
           "sheet-right-margin": {
             "size": {
@@ -276,14 +276,14 @@
           "sidebar": {
             "padding": [
               0,
-              12
+              24
             ]
           },
           "sidebar-lists": {
-            "gap": 12,
+            "gap": 24,
             "divider": null,
             "padding": [
-              12,
+              24,
               0
             ]
           },
