@@ -66,14 +66,15 @@
           },
           "sheet-right-margin": {
             "size": {
-              "px": 8
-            }
+              "px": 0
+            },
+            "hidden": true
           },
           "sidebar": {
-            "padding": [
-              0,
-              8
-            ]
+            "padding": 0,
+            "size": {
+              "px": 252
+            }
           },
           "sidebar-lists": {
             "gap": 8,
@@ -96,6 +97,13 @@
               "width": 1,
               "color": "border"
             }
+          },
+          "root": {
+            "padding": [
+              0,
+              8
+            ],
+            "gap": 8
           }
         },
         "12": {
@@ -134,14 +142,15 @@
           },
           "sheet-right-margin": {
             "size": {
-              "px": 12
-            }
+              "px": 0
+            },
+            "hidden": true
           },
           "sidebar": {
-            "padding": [
-              0,
-              12
-            ]
+            "padding": 0,
+            "size": {
+              "px": 244
+            }
           },
           "sidebar-lists": {
             "gap": 12,
@@ -164,6 +173,13 @@
               "width": 1,
               "color": "border"
             }
+          },
+          "root": {
+            "padding": [
+              0,
+              12
+            ],
+            "gap": 12
           }
         },
         "16": {
@@ -202,14 +218,15 @@
           },
           "sheet-right-margin": {
             "size": {
-              "px": 16
-            }
+              "px": 0
+            },
+            "hidden": true
           },
           "sidebar": {
-            "padding": [
-              0,
-              16
-            ]
+            "padding": 0,
+            "size": {
+              "px": 236
+            }
           },
           "sidebar-lists": {
             "gap": 16,
@@ -232,6 +249,13 @@
               "width": 1,
               "color": "border"
             }
+          },
+          "root": {
+            "padding": [
+              0,
+              16
+            ],
+            "gap": 16
           }
         },
         "24": {
@@ -270,14 +294,15 @@
           },
           "sheet-right-margin": {
             "size": {
-              "px": 24
-            }
+              "px": 0
+            },
+            "hidden": true
           },
           "sidebar": {
-            "padding": [
-              0,
-              24
-            ]
+            "padding": 0,
+            "size": {
+              "px": 220
+            }
           },
           "sidebar-lists": {
             "gap": 24,
@@ -300,6 +325,13 @@
               "width": 1,
               "color": "border"
             }
+          },
+          "root": {
+            "padding": [
+              0,
+              24
+            ],
+            "gap": 24
           }
         }
       }
