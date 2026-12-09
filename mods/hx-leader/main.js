@@ -13,7 +13,7 @@ export default class Leader extends View {
   init(_props, cx) {
     this.path = []; // open groups, e.g. ["t"]
     this.cfg = { ...config };      // defaults from config.js, overridden by settings.json
-    this.labels = { groups: { ...LABELS.groups }, actions: { ...LABELS.actions } };
+    this.labels = { order: LABELS.order, groups: { ...LABELS.groups }, actions: { ...LABELS.actions } };
     this.winH = 0; // window height in design px; 0 until window.json is read
     cx.spawn(async (cx) => {
       try {
@@ -26,6 +26,7 @@ export default class Leader extends View {
         const u = JSON.parse(await readTextFile(appHome() + "/settings.json")).hx_leader ?? {};
         const { labels, ...rest } = u;
         Object.assign(this.cfg, rest);
+        if (labels?.order) this.labels.order = labels.order;
         if (labels?.groups) Object.assign(this.labels.groups, labels.groups);
         if (labels?.actions) Object.assign(this.labels.actions, labels.actions);
         if (rest.dpi) this.winH = this.winH * (config.dpi || 1) / rest.dpi;
@@ -66,10 +67,18 @@ export default class Leader extends View {
         const first = out.indexOf(digits[0]);
         const rest = out.filter((e) => !digits.includes(e));
         rest.splice(Math.min(first, rest.length), 0, { tok: `${toks[0]}-${toks[toks.length - 1]}`, label: `go to ${base.split(".")[0]}`, range: toks, actions: Object.fromEntries(digits.map((d) => [d.tok, d.action])) });
-        return [...rest.filter((e) => !e.group), ...rest.filter((e) => e.group)];
+        return this.sorted([...rest.filter((e) => !e.group), ...rest.filter((e) => e.group)]);
       }
     }
-    return [...out.filter((e) => !e.group), ...out.filter((e) => e.group)];
+    return this.sorted([...out.filter((e) => !e.group), ...out.filter((e) => e.group)]);
+  }
+
+  // Top level follows labels.order (keys.json order is alphabetical); deeper levels keep keys, then groups.
+  sorted(list) {
+    if (this.path.length) return list;
+    const order = this.labels.order ?? [];
+    const rank = (e) => { const i = order.indexOf(e.tok); return i < 0 ? order.length : i; };
+    return list.map((e, i) => [e, i]).sort((a, b) => rank(a[0]) - rank(b[0]) || a[1] - b[1]).map(([e]) => e);
   }
 
   prettyKey(tok) {
