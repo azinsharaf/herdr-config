@@ -49,6 +49,11 @@ export default class Float extends View {
           ],
         },
       });
+      // A window doesn't take the keyboard when it opens: hand it to the terminal.
+      for (const ms of [150, 400]) {
+        await cx.sleep(ms);
+        run("pane.focus", { terminal });
+      }
     } catch (e) {
       notify({ title: "Float failed", body: String(e.message ?? e), level: "error" });
     }
