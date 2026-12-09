@@ -2,6 +2,152 @@
   "id": "root",
   "type": "row",
   "options": {
+    "pane_gaps": {
+      "kind": "choice",
+      "label": "Pane gaps",
+      "description": "Space between split panes (square).",
+      "default": "8",
+      "choices": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "4",
+          "label": "4"
+        },
+        {
+          "value": "8",
+          "label": "8"
+        },
+        {
+          "value": "12",
+          "label": "12"
+        }
+      ],
+      "set": {
+        "4": {
+          "sheet": {
+            "background": "chrome",
+            "gap": 4,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 4,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          },
+          "work-top": {
+            "size": {
+              "px": 4
+            }
+          },
+          "work-bottom": {
+            "size": {
+              "px": 4
+            }
+          },
+          "sheet-left-margin": {
+            "size": {
+              "px": 4
+            },
+            "hidden": false
+          },
+          "sheet-right-margin": {
+            "size": {
+              "px": 4
+            }
+          }
+        },
+        "8": {
+          "sheet": {
+            "background": "chrome",
+            "gap": 8,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 8,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          },
+          "work-top": {
+            "size": {
+              "px": 8
+            }
+          },
+          "work-bottom": {
+            "size": {
+              "px": 8
+            }
+          },
+          "sheet-left-margin": {
+            "size": {
+              "px": 8
+            },
+            "hidden": false
+          },
+          "sheet-right-margin": {
+            "size": {
+              "px": 8
+            }
+          }
+        },
+        "12": {
+          "sheet": {
+            "background": "chrome",
+            "gap": 12,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 12,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          },
+          "work-top": {
+            "size": {
+              "px": 12
+            }
+          },
+          "work-bottom": {
+            "size": {
+              "px": 12
+            }
+          },
+          "sheet-left-margin": {
+            "size": {
+              "px": 12
+            },
+            "hidden": false
+          },
+          "sheet-right-margin": {
+            "size": {
+              "px": 12
+            }
+          }
+        }
+      }
+    },
     "sidebar_button": {
       "kind": "choice",
       "label": "Sidebar button",
@@ -156,6 +302,14 @@
           "content": {
             "mod": "sheet-tabs"
           }
+        },
+        {
+          "id": "work-top",
+          "type": "row",
+          "size": {
+            "px": 0
+          },
+          "children": []
         },
         {
           "id": "work-body",
