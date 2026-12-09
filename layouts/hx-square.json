@@ -378,31 +378,6 @@
         }
       }
     },
-    "transparent_gaps": {
-      "kind": "switch",
-      "label": "Transparent gaps",
-      "description": "Let the desktop show (blurred) between panes and around the sidebar.",
-      "default": false,
-      "set": {
-        "on": {
-          "root": {
-            "background": "#00000000"
-          },
-          "work": {
-            "background": "#00000000"
-          },
-          "sheet": {
-            "background": "#00000000"
-          },
-          "main": {
-            "background": "#00000000"
-          },
-          "sidebar": {
-            "background": "#00000000"
-          }
-        }
-      }
-    },
     "tab_bar": {
       "kind": "switch",
       "label": "Tab bar",
@@ -700,6 +675,5 @@
       ]
     }
   ],
-  "title": "Herdr Square",
-  "window_blur": true
+  "title": "Herdr Square"
 }
