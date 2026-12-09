@@ -438,6 +438,75 @@
           "label": "Folded"
         }
       ]
+    },
+    "backdrop": {
+      "kind": "choice",
+      "label": "Backdrop",
+      "description": "Picture behind see-through panes. Wallpaper uses ~/.config/herdr-app/backgrounds/wallpaper.jpg (add your own).",
+      "default": "off",
+      "choices": [
+        {
+          "value": "off",
+          "label": "Off"
+        },
+        {
+          "value": "gradient",
+          "label": "Gradient"
+        },
+        {
+          "value": "wallpaper",
+          "label": "Wallpaper"
+        }
+      ],
+      "set": {
+        "gradient": {
+          "root": {
+            "background": {
+              "gradient": [
+                "#1c2a74",
+                "#0c123f"
+              ],
+              "angle": 160
+            }
+          },
+          "work": {
+            "background": null
+          },
+          "sheet": {
+            "background": null
+          },
+          "main": {
+            "background": null,
+            "content": {
+              "pane": {
+                "background": null
+              }
+            }
+          }
+        },
+        "wallpaper": {
+          "root": {
+            "background": {
+              "image": "backgrounds/wallpaper.jpg",
+              "fit": "cover"
+            }
+          },
+          "work": {
+            "background": null
+          },
+          "sheet": {
+            "background": null
+          },
+          "main": {
+            "background": null,
+            "content": {
+              "pane": {
+                "background": null
+              }
+            }
+          }
+        }
+      }
     }
   },
   "titlebar": "none",
@@ -675,5 +744,6 @@
       ]
     }
   ],
-  "title": "Herdr Square"
+  "title": "Herdr Square",
+  "terminal_opacity": 0.65
 }
