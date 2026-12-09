@@ -4,16 +4,16 @@
 // Anything not listed shows its raw action, so a new binding still appears.
 export default {
   // Top-level order; anything not listed follows (keys first, then groups).
-  order: ["h", "j", "k", "l", "x", "z", "c", "n", "p", "1-9", ",", "s", "f", "r", "m", "w", "shift-s", "o", "t", "a", "?"],
+  order: ["h", "j", "k", "l", "x", "z", "c", "n", "p", "1-9", ",", "s", "f", "r", "m", "w", "shift-s", "t", "u", "a", "?"],
   groups: {
     s: "split",
     f: "find",
-    o: "open floating",
+    t: "terminal",
     r: "resize",
     m: "move pane",
     w: "tab",
     "shift-s": "space",
-    t: "toggle",
+    u: "ui",
   },
   actions: {
     "hx-float.lazygit": "lazygit", "hx-float.yazi": "yazi", "hx-float.shell": "shell",

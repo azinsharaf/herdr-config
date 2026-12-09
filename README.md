@@ -15,7 +15,7 @@ leader key menu. Works on Windows and Linux.
   { "hx_leader": {
       "position": "bottom-right",
       "margin": 24, "width": 360, "dpi": 1,
-      "labels": { "actions": { "pane.go:left": "go left" }, "groups": { "t": "toggles" } } } }
+      "labels": { "actions": { "pane.go:left": "go left" }, "groups": { "u": "ui" } } } }
   ```
   `position`: `bottom-right`, `bottom`, `right`, `center`.
 
