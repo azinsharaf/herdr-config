@@ -88,11 +88,13 @@ export default class Jumper extends View {
     this.cfg = { ...config };
     this.query = "";
     this.at = 0;
+    this.mode = this.cfg.modal === false ? "insert" : (this.cfg.start ?? "insert"); // vim: "insert" types, "normal" moves
+    this.pending = ""; // first key of a two-key motion (gg)
     this.input = InputState.new({ placeholder: "jump to a space, tab, pane, agent, panel, layout or command" });
     this.input.on("change", (_e, cx) => { this.query = this.input.value(); this.at = 0; cx.notify(); });
     this.input.on("submit", () => this.go(this.results()[this.at]));
-    this.input.focus();
-    cx.timer.after(300, () => this.input.focus());
+    this.focusMode();
+    cx.timer.after(300, () => this.focusMode());
     this.handle = cx.focus_handle();
     cx.spawn(async (cx) => {
       try {
@@ -101,6 +103,18 @@ export default class Jumper extends View {
       } catch {}
       cx.notify();
     });
+  }
+
+  focusMode() {
+    if (this.mode === "insert") this.input.focus();
+    else { this.input.blur(); this.handle.focus(); }
+  }
+
+  setMode(mode, cx) {
+    this.mode = mode;
+    this.pending = "";
+    this.focusMode();
+    cx.notify();
   }
 
   close() {
@@ -157,21 +171,45 @@ export default class Jumper extends View {
       .when(!!mono, (el) => el.font_family(mono))
       .on_key_down((e, cx) => {
         const k = e.keystroke;
-        const down = k === "down" || k === "ctrl-n" || k === "ctrl-j";
-        const up = k === "up" || k === "ctrl-p" || k === "ctrl-k";
-        if (k === "escape") return this.close();
-        if (!down && !up) return;
-        this.at = down ? Math.min(this.at + 1, res.length - 1) : Math.max(this.at - 1, 0);
+        const last = res.length - 1;
+        const half = Math.max(1, Math.floor(rows / 2));
+        const move = (to) => { this.at = Math.max(0, Math.min(to, last)); cx.stop_propagation(); cx.notify(); };
+        // Works in both modes.
+        if (k === "down" || k === "ctrl-n" || k === "ctrl-j") return move(this.at + 1);
+        if (k === "up" || k === "ctrl-p" || k === "ctrl-k") return move(this.at - 1);
+        if (k === "ctrl-d") return move(this.at + half);
+        if (k === "ctrl-u") return move(this.at - half);
+        if (this.mode === "insert") {
+          if (k !== "escape") return;
+          cx.stop_propagation();
+          if (this.cfg.modal === false) return this.close();
+          return this.setMode("normal", cx);
+        }
+        // Normal mode: the keyboard moves, nothing types.
         cx.stop_propagation();
+        const pending = this.pending;
+        this.pending = "";
+        if (k === "escape" || k === "q") return this.close();
+        if (k === "enter") return this.go(res[this.at]);
+        if (k === "j") return move(this.at + 1);
+        if (k === "k") return move(this.at - 1);
+        if (k === "shift-g") return move(last);
+        if (k === "g") {
+          if (pending === "g") return move(0);
+          this.pending = "g";
+          return cx.notify();
+        }
+        if (k === "i" || k === "a" || k === "/") return this.setMode("insert", cx);
+        if (k === "shift-i" || k === "shift-a") return this.setMode("insert", cx);
         cx.notify();
       })
       .child(
         h_flex().h(34).px(10).gap(8).items_center().border_b(1).border_color(t.border)
-          .child(div().text_color(t.accent).font_semibold().child("❯"))
+          .child(div().text_color(this.mode === "insert" ? t.accent : t.ansi3).font_semibold().child(this.mode === "insert" ? "❯" : "▪"))
           .child(Input.new(this.input).flex_1().h_full().text_color(t.foreground))
-          .child(div().text_size(11).text_color(t.dim).child(`${res.length ? this.at + 1 : 0}/${res.length}`)))
+          .child(div().text_size(11).text_color(this.mode === "insert" ? t.dim : t.ansi3).child(`${this.mode === "insert" ? "INSERT" : "NORMAL"}${this.pending ? " " + this.pending : ""}  ${res.length ? this.at + 1 : 0}/${res.length}`)))
       .child(v_flex().py(4).h(rows * 26 + 8).children(shown.length ? shown.map(row) : [div().px(12).py(6).text_color(t.dim).child("no matches")]))
       .child(h_flex().h(24).px(10).gap(16).items_center().border_t(1).border_color(t.border).text_size(11).text_color(t.dim)
-        .child("↑↓ ctrl-n/p move").child("⏎ go").child("esc close"));
+        .child(this.mode === "insert" ? "ctrl-j/k move" : "j/k gg G ctrl-d/u move").child("⏎ go").child(this.mode === "insert" ? "esc normal" : "i search  esc/q close"));
   }
 }
