@@ -6,15 +6,11 @@
       "kind": "choice",
       "label": "Pane gaps",
       "description": "Space between split panes (square).",
-      "default": "8",
+      "default": "16",
       "choices": [
         {
           "value": "off",
           "label": "Off"
-        },
-        {
-          "value": "4",
-          "label": "4"
         },
         {
           "value": "8",
@@ -23,49 +19,17 @@
         {
           "value": "12",
           "label": "12"
+        },
+        {
+          "value": "16",
+          "label": "16"
+        },
+        {
+          "value": "24",
+          "label": "24"
         }
       ],
       "set": {
-        "4": {
-          "sheet": {
-            "background": "chrome",
-            "gap": 4,
-            "divider": null
-          },
-          "main": {
-            "background": "chrome",
-            "content": {
-              "pane": {
-                "gap": 4,
-                "border": {
-                  "width": 1,
-                  "color": "border"
-                }
-              }
-            }
-          },
-          "work-top": {
-            "size": {
-              "px": 4
-            }
-          },
-          "work-bottom": {
-            "size": {
-              "px": 4
-            }
-          },
-          "sheet-left-margin": {
-            "size": {
-              "px": 4
-            },
-            "hidden": false
-          },
-          "sheet-right-margin": {
-            "size": {
-              "px": 4
-            }
-          }
-        },
         "8": {
           "sheet": {
             "background": "chrome",
@@ -143,6 +107,86 @@
           "sheet-right-margin": {
             "size": {
               "px": 12
+            }
+          }
+        },
+        "16": {
+          "sheet": {
+            "background": "chrome",
+            "gap": 16,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 16,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          },
+          "work-top": {
+            "size": {
+              "px": 16
+            }
+          },
+          "work-bottom": {
+            "size": {
+              "px": 16
+            }
+          },
+          "sheet-left-margin": {
+            "size": {
+              "px": 16
+            },
+            "hidden": false
+          },
+          "sheet-right-margin": {
+            "size": {
+              "px": 16
+            }
+          }
+        },
+        "24": {
+          "sheet": {
+            "background": "chrome",
+            "gap": 24,
+            "divider": null
+          },
+          "main": {
+            "background": "chrome",
+            "content": {
+              "pane": {
+                "gap": 24,
+                "border": {
+                  "width": 1,
+                  "color": "border"
+                }
+              }
+            }
+          },
+          "work-top": {
+            "size": {
+              "px": 24
+            }
+          },
+          "work-bottom": {
+            "size": {
+              "px": 24
+            }
+          },
+          "sheet-left-margin": {
+            "size": {
+              "px": 24
+            },
+            "hidden": false
+          },
+          "sheet-right-margin": {
+            "size": {
+              "px": 24
             }
           }
         }
