@@ -163,6 +163,7 @@ export default class Jumper extends View {
     return v_flex()
       .id("hx-jumper")
       .track_focus(this.handle)
+      .on_mouse_down("left", (_e, cx) => cx.stop_propagation()) // a window drags on any press; this stays put
       .w_full()
       .bg(t.popover)
       .border_1()
