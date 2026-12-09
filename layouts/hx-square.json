@@ -307,7 +307,7 @@
     "focus_border": {
       "kind": "choice",
       "label": "Focus border",
-      "description": "Thickness of the line around the focused pane.",
+      "description": "Thickness of the line around the focused pane (resting panes get the same width, so nothing shifts).",
       "default": "2",
       "choices": [
         {
@@ -335,6 +335,10 @@
                 "focus": {
                   "width": 1,
                   "color": "accent"
+                },
+                "border": {
+                  "width": 1,
+                  "color": "border"
                 }
               }
             }
@@ -347,6 +351,10 @@
                 "focus": {
                   "width": 2,
                   "color": "accent"
+                },
+                "border": {
+                  "width": 2,
+                  "color": "border"
                 }
               }
             }
@@ -359,6 +367,10 @@
                 "focus": {
                   "width": 3,
                   "color": "accent"
+                },
+                "border": {
+                  "width": 3,
+                  "color": "border"
                 }
               }
             }
@@ -371,6 +383,10 @@
                 "focus": {
                   "width": 4,
                   "color": "accent"
+                },
+                "border": {
+                  "width": 4,
+                  "color": "border"
                 }
               }
             }
