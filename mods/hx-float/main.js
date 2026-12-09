@@ -16,9 +16,10 @@ async function userConfig() {
 }
 
 export default class Float extends View {
-  init(p, cx) {
-    this.role = p?.role ?? "launcher";
-    this.terminal = p?.terminal ?? null;
+  init(_props, cx) {
+    const p = props() ?? {}; // this copy's props (the init argument isn't reliable here)
+    this.role = p.role ?? "launcher";
+    this.terminal = p.terminal ?? null;
     if (this.role === "launcher") cx.spawn(async (cx) => this.launch(p, cx));
   }
 
@@ -28,7 +29,7 @@ export default class Float extends View {
       const u = await userConfig();
       const cfg = { ...config, ...u, apps: { ...config.apps, ...(u.apps ?? {}) } };
       const app = cfg.apps[p.app];
-      if (!app) throw new Error(`no app "${p.app}" in hx_float.apps`);
+      if (!app) throw new Error(`no app "${p.app}" in hx_float.apps (props: ${JSON.stringify(p)})`);
       const cwd = app.cwd ?? focused()?.cwd ?? undefined;
       const args = ["run", "--json", "--bg", "--no-parent", ...(cwd ? ["--cwd", cwd] : []), ...(app.argv.length ? ["--", ...app.argv] : [])];
       const r = await hc(args);
@@ -62,7 +63,7 @@ export default class Float extends View {
   render() {
     if (this.role !== "bar") return div();
     const t = theme();
-    const p = props();
+    const p = props() ?? {};
     return h_flex().size_full().px(8).gap(8).items_center().bg(t.chrome).text_size(12)
       .child(div().text_color(t.accent).child("▪"))
       .child(div().flex_1().truncate().text_color(t.foreground).child(p.title ?? "float"))
