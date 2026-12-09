@@ -42,7 +42,10 @@ export default class Float extends View {
         terminal = JSON.parse(r.stdout).address;
       }
       // Peek is Herdr's own overlay for a terminal: it takes the keyboard and has a close button.
+      // A terminal started a moment ago isn't known to the app yet: peek only works once it is.
+      await cx.sleep(500);
       run("terminal.peek", { terminal });
+      await cx.sleep(200);
     } catch (e) {
       notify({ title: "Float failed", body: String(e.message ?? e), level: "error" });
     }
