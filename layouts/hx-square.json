@@ -379,26 +379,99 @@
       }
     },
     "transparent_gaps": {
-      "kind": "switch",
-      "label": "Transparent gaps",
-      "description": "Let the desktop show (blurred) between panes and around the sidebar.",
-      "default": false,
+      "kind": "choice",
+      "label": "Gap transparency",
+      "description": "How much of the desktop (blurred) shows between panes and around the sidebar.",
+      "default": "100",
+      "choices": [
+        {
+          "value": "100",
+          "label": "100% (see-through)"
+        },
+        {
+          "value": "75",
+          "label": "75%"
+        },
+        {
+          "value": "50",
+          "label": "50%"
+        },
+        {
+          "value": "25",
+          "label": "25%"
+        },
+        {
+          "value": "0",
+          "label": "0% (solid)"
+        }
+      ],
       "set": {
-        "on": {
+        "100": {
           "root": {
-            "background": "#00000000"
+            "background": "#10111400"
           },
           "work": {
-            "background": "#00000000"
+            "background": "#10111400"
           },
           "sheet": {
-            "background": "#00000000"
+            "background": "#10111400"
           },
           "main": {
-            "background": "#00000000"
+            "background": "#10111400"
           },
           "sidebar": {
-            "background": "#00000000"
+            "background": "#10111400"
+          }
+        },
+        "75": {
+          "root": {
+            "background": "#10111440"
+          },
+          "work": {
+            "background": "#10111440"
+          },
+          "sheet": {
+            "background": "#10111440"
+          },
+          "main": {
+            "background": "#10111440"
+          },
+          "sidebar": {
+            "background": "#10111440"
+          }
+        },
+        "50": {
+          "root": {
+            "background": "#10111480"
+          },
+          "work": {
+            "background": "#10111480"
+          },
+          "sheet": {
+            "background": "#10111480"
+          },
+          "main": {
+            "background": "#10111480"
+          },
+          "sidebar": {
+            "background": "#10111480"
+          }
+        },
+        "25": {
+          "root": {
+            "background": "#101114bf"
+          },
+          "work": {
+            "background": "#101114bf"
+          },
+          "sheet": {
+            "background": "#101114bf"
+          },
+          "main": {
+            "background": "#101114bf"
+          },
+          "sidebar": {
+            "background": "#101114bf"
           }
         }
       }
