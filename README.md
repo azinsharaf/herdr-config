@@ -5,7 +5,7 @@ leader key menu. Works on Windows and Linux.
 
 ## Install
 1. Copy `mods/*` and `layouts/*` into `~/.config/herdr-app/` (or run `sync.ps1` / `sync.zsh`).
-2. Merge `config/keys.leader.json` into `~/.config/herdr-app/keys.json`.
+2. Merge `config/keys.leader.json` into `keys.json` and `config/settings.leader.json` into `settings.json`.
 
 ## Configure (nothing here is overwritten by updates)
 - **Layout `hx-square`:** Settings > Look (Pane gaps, Tab bar, ...).

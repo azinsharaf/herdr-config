@@ -1,0 +1,9 @@
+{
+  "hx_leader": {
+    "position": "bottom-right",
+    "margin": 24,
+    "width": 360,
+    "dpi": 1,
+    "labels": { "actions": {}, "groups": {} }
+  }
+}
