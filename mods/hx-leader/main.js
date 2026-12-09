@@ -88,9 +88,15 @@ export default class Leader extends View {
 
   press(e, cx) {
     const ks = e.keystroke;
-    if (ks === "escape" || ks === "backspace") {
+    if (ks === "escape") {
       cx.stop_propagation();
       return this.close();
+    }
+    if (ks === "backspace") {
+      cx.stop_propagation();
+      if (!this.path.length) return this.close();
+      this.path.pop(); // one level back
+      return cx.notify();
     }
     const hit = this.entries().find((x) => x.tok === ks || (x.range && x.range.includes(ks)));
     if (!hit) return cx.stop_propagation(); // not bound here: swallow it
