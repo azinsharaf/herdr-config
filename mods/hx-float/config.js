@@ -4,7 +4,7 @@
 // Open an app with a key in keys.json, e.g. "o b": "hx-float.btop" (in "mod:hx-leader-keys").
 export default {
   engine: "peek",  // "peek": Herdr's own window (fixed size). "dialog": our own, sized by width/height (experimental).
-  width: 0.45,     // dialog only: share of the window (0..1), or px if > 1
+  width: 0.5,      // dialog only: share of the window (0..1), or px if > 1
   height: 0.7,
   apps: {
     lazygit: { argv: ["lazygit"], title: "lazygit" },
