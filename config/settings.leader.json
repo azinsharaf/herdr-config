@@ -39,5 +39,13 @@
     "engine": "peek",
     "width": 0.5,
     "height": 0.7
+  },
+  "layouts": {
+    "hx-square": {
+      "pane_gaps": "16",
+      "focus_border": "2",
+      "transparent_gaps": "100",
+      "tab_bar": false
+    }
   }
 }
