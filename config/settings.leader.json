@@ -35,6 +35,9 @@
         "argv": [],
         "title": "shell"
       }
-    }
+    },
+    "engine": "peek",
+    "width": 0.85,
+    "height": 0.85
   }
 }

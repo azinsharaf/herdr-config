@@ -4,7 +4,7 @@
 // program running, so the next key press brings the same session back; set "persist": false
 // on an app to start it fresh every time.
 import { View, div } from "gpui-kit";
-import { props, closeOverlay, hc, run, notify, focused, readTextFile, appHome } from "herdr";
+import { props, closeOverlay, openOverlay, hc, run, notify, focused, readTextFile, appHome } from "herdr";
 import config from "./config.js";
 
 async function userConfig() {
@@ -44,7 +44,19 @@ export default class Float extends View {
       // Peek is Herdr's own overlay for a terminal: it takes the keyboard and has a close button.
       // A terminal started a moment ago isn't known to the app yet: peek only works once it is.
       await cx.sleep(500);
-      run("terminal.peek", { terminal });
+      if ((app.engine ?? cfg.engine) === "dialog") {
+        // Our own dialog: width/height are yours to set. Just the terminal, so it is what gets the keys.
+        // Close it by clicking outside; the program keeps running for next time.
+        openOverlay({
+          kind: "dialog",
+          frame: "none",
+          width: app.width ?? cfg.width,
+          height: app.height ?? cfg.height,
+          layout: { type: "block", border: { width: 1, color: "accent" }, content: { terminal } },
+        });
+      } else {
+        run("terminal.peek", { terminal });
+      }
       await cx.sleep(200);
     } catch (e) {
       notify({ title: "Float failed", body: String(e.message ?? e), level: "error" });
