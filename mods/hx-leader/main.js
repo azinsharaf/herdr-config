@@ -114,6 +114,7 @@ export default class Leader extends View {
   }
 
   // "pane.go:left" -> run("pane.go", { direction: "left" }): the value fills the first argument.
+  // Extra arguments follow a "|": "pane.resize:left|px=100".
   exec(action) {
     if (!action) return;
     if (action.startsWith("hx-float.")) return openFloat(action.slice(9)); // a floating terminal, see hx-float
@@ -122,9 +123,14 @@ export default class Leader extends View {
     if (i < 0) return run(name, {});
     const arg = commands().find((c) => c.name === name)?.args[0]?.name;
     if (!arg) return;
-    let v = action.slice(i + 1);
-    if (/^-?\d+$/.test(v) && ["index", "px", "by", "lines", "pages"].includes(arg)) v = Number(v);
-    run(name, { [arg]: v });
+    const [first, ...extra] = action.slice(i + 1).split("|");
+    const num = (v) => (/^-?\d+$/.test(v) ? Number(v) : v);
+    const args = { [arg]: ["index", "px", "by", "lines", "pages"].includes(arg) ? num(first) : first };
+    for (const kv of extra) {
+      const [k, ...v] = kv.split("=");
+      args[k] = num(v.join("="));
+    }
+    run(name, args);
   }
 
   rows(t) {

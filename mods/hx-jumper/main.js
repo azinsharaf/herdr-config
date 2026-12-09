@@ -62,9 +62,14 @@ function parseAction(action, cmds) {
   if (i < 0) return c.args.some((a) => a.required) ? null : [name, {}];
   const arg = c.args[0]?.name;
   if (!arg) return null;
-  let v = action.slice(i + 1);
-  if (/^-?\d+$/.test(v) && ["index", "px", "by", "lines", "pages"].includes(arg)) v = Number(v);
-  return [name, { [arg]: v }];
+  const [first, ...extra] = action.slice(i + 1).split("|");
+  const num = (v) => (/^-?\d+$/.test(v) ? Number(v) : v);
+  const args = { [arg]: ["index", "px", "by", "lines", "pages"].includes(arg) ? num(first) : first };
+  for (const kv of extra) {
+    const [k, ...v] = kv.split("=");
+    args[k] = num(v.join("="));
+  }
+  return [name, args];
 }
 
 // Each space-separated word must match: a substring scores best (earlier is better),
