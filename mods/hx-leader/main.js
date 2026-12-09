@@ -62,6 +62,7 @@ export default class Leader extends View {
         this.close();
         run(hit[1], hit[2]);
       });
+    if (position === "bottom-right") return root.items_end().justify_end().child(box);
     if (position === "right") return root.items_end().justify_center().child(box);
     if (position === "center") return root.items_center().justify_center().child(box);
     return root.items_center().justify_end().child(box);
