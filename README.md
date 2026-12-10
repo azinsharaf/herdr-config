@@ -9,6 +9,7 @@ leader key menu. Works on Windows and Linux.
 
 ## Configure (nothing here is overwritten by updates)
 - **Layout `hx-square`:** Settings > Look (Pane gaps, Tab bar, ...).
+- **See-through panes:** `"terminal_opacity": 0.9` in `settings.json` (0..1, lower = more see-through). Needs a Backdrop (Settings > Look) to show anything.
 - **Menu keys:** `keys.json`, section `"mod:hx-leader-keys"`. Add a line, it shows in the menu.
 - **Menu, jumper and float settings:** `settings.json` (`hx_leader`, `hx_jumper`, `hx_float`; see `config/settings.leader.json`). Example:
   ```json

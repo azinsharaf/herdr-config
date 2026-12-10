@@ -47,5 +47,6 @@
       "tab_bar": false,
       "backdrop": "wallpaper"
     }
-  }
+  },
+  "terminal_opacity": 0.9
 }
