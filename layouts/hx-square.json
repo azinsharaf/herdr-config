@@ -508,6 +508,15 @@
           },
           "agents": {
             "background": "#0b1024c0"
+          },
+          "panel": {
+            "background": "#0b1024c0"
+          },
+          "files": {
+            "background": "#0b1024c0"
+          },
+          "changes": {
+            "background": "#0b1024c0"
           }
         },
         "wallpaper": {
@@ -536,6 +545,15 @@
           },
           "agents": {
             "background": "#0b1024c0"
+          },
+          "panel": {
+            "background": "#0b1024c0"
+          },
+          "files": {
+            "background": "#0b1024c0"
+          },
+          "changes": {
+            "background": "#0b1024c0"
           }
         },
         "blurred": {
@@ -563,6 +581,15 @@
             "background": "#0b1024c0"
           },
           "agents": {
+            "background": "#0b1024c0"
+          },
+          "panel": {
+            "background": "#0b1024c0"
+          },
+          "files": {
+            "background": "#0b1024c0"
+          },
+          "changes": {
             "background": "#0b1024c0"
           }
         }
