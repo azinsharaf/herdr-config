@@ -3,7 +3,7 @@
 set -u
 repo="${0:A:h}"
 dest="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
-dirs=(mods layouts)
+dirs=(mods layouts themes)
 
 copy_all() {
   local d f rel
