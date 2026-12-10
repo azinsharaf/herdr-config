@@ -831,5 +831,6 @@
       ]
     }
   ],
-  "title": "Herdr Square"
+  "title": "Herdr Square",
+  "terminal_opacity": 0.7
 }
