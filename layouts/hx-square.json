@@ -490,7 +490,7 @@
     "backdrop": {
       "kind": "choice",
       "label": "Backdrop",
-      "description": "Picture behind see-through panes. Wallpaper uses ~/.config/herdr-app/backgrounds/wallpaper.jpg (add your own). Light dark tint over the backdrop. Blurred uses backgrounds/wallpaper-blur.jpg.",
+      "description": "Picture behind see-through panes. Wallpaper uses ~/.config/herdr-app/backgrounds/wallpaper.jpg (add your own). Light dark tint over the backdrop. Blurred uses backgrounds/wallpaper-blur.jpg. Desktop makes the window see-through (blurred) to show what is behind it.",
       "default": "off",
       "choices": [
         {
@@ -508,6 +508,10 @@
         {
           "value": "blurred",
           "label": "Blurred wallpaper"
+        },
+        {
+          "value": "desktop",
+          "label": "Desktop (transparent)"
         }
       ],
       "set": {
@@ -576,6 +580,32 @@
               "image": "backgrounds/wallpaper-blur.jpg",
               "fit": "cover"
             }
+          },
+          "work": {
+            "background": "#0b102460"
+          },
+          "sheet": {
+            "background": null
+          },
+          "main": {
+            "background": null,
+            "content": {
+              "pane": {
+                "background": "#0b102460"
+              }
+            }
+          },
+          "spaces": {
+            "background": "#0b1024c0"
+          },
+          "agents": {
+            "background": "#0b1024c0"
+          }
+        },
+        "desktop": {
+          "root": {
+            "background": "#00000000",
+            "window_blur": true
           },
           "work": {
             "background": "#0b102460"
@@ -837,5 +867,5 @@
     }
   ],
   "title": "Herdr Square",
-  "terminal_opacity": 0.7
+  "terminal_opacity": 0.9
 }
