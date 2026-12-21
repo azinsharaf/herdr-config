@@ -71,15 +71,16 @@
           },
           "sidebar": {
             "padding": [
-              0,
+              8,
               8
-            ]
+            ],
+            "gap": 8
           },
           "sidebar-lists": {
             "gap": 8,
             "divider": null,
             "padding": [
-              8,
+              0,
               0
             ]
           },
@@ -139,15 +140,16 @@
           },
           "sidebar": {
             "padding": [
-              0,
+              12,
               12
-            ]
+            ],
+            "gap": 12
           },
           "sidebar-lists": {
             "gap": 12,
             "divider": null,
             "padding": [
-              12,
+              0,
               0
             ]
           },
@@ -207,15 +209,16 @@
           },
           "sidebar": {
             "padding": [
-              0,
+              16,
               16
-            ]
+            ],
+            "gap": 16
           },
           "sidebar-lists": {
             "gap": 16,
             "divider": null,
             "padding": [
-              16,
+              0,
               0
             ]
           },
@@ -275,15 +278,16 @@
           },
           "sidebar": {
             "padding": [
-              0,
+              24,
               24
-            ]
+            ],
+            "gap": 24
           },
           "sidebar-lists": {
             "gap": 24,
             "divider": null,
             "padding": [
-              24,
+              0,
               0
             ]
           },
@@ -503,6 +507,9 @@
               }
             }
           },
+          "sidebar-top": {
+            "background": "#0b1024f0"
+          },
           "spaces": {
             "background": "#0b1024f0"
           },
@@ -540,6 +547,9 @@
               }
             }
           },
+          "sidebar-top": {
+            "background": "#0b1024f0"
+          },
           "spaces": {
             "background": "#0b1024f0"
           },
@@ -576,6 +586,9 @@
                 "background": "#0b102460"
               }
             }
+          },
+          "sidebar-top": {
+            "background": "#0b1024f0"
           },
           "spaces": {
             "background": "#0b1024f0"
@@ -620,14 +633,17 @@
         {
           "id": "sidebar-top",
           "type": "block",
+          "hidden": true,
           "size": {
-            "px": 46
+            "px": 28
           },
           "window_drag": true,
           "content": {
-            "mod": "sheet-side",
+            "mod": "hx-sheet-side",
             "props": {
-              "part": "top"
+              "part": "top",
+              "searchTop": 0,
+              "showSearch": false
             }
           }
         },
@@ -649,7 +665,7 @@
               },
               "min": 90,
               "content": {
-                "mod": "sheet-side",
+                "mod": "hx-sheet-side",
                 "props": {
                   "part": "spaces"
                 }
@@ -663,7 +679,7 @@
               },
               "min": 90,
               "content": {
-                "mod": "sheet-side",
+                "mod": "hx-sheet-side",
                 "props": {
                   "part": "agents"
                 }
@@ -674,11 +690,12 @@
         {
           "id": "sidebar-footer",
           "type": "block",
+          "hidden": true,
           "size": {
             "px": 32
           },
           "content": {
-            "mod": "sheet-side",
+            "mod": "hx-sheet-side",
             "props": {
               "part": "foot"
             }
