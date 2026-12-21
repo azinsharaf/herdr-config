@@ -8,4 +8,5 @@ export default {
   margin: 24,   // px from the window edge
   dpi: 1,       // OS display scale (1, 1.25, 1.5, 2) if the bottom edge is off
   width: 360,   // px, box width
+  delay: 300,  // ms after ctrl-a before the box shows; keys typed before that still work
 };

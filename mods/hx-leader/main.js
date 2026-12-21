@@ -36,6 +36,8 @@ export default class Leader extends View {
         if (labels?.actions) Object.assign(this.labels.actions, labels.actions);
         if (rest.dpi) this.winH = this.winH * (config.dpi || 1) / rest.dpi;
       } catch {}
+      // Quick key sequences finish before the box is shown; the keys still work meanwhile.
+      cx.timer.after(this.cfg.delay ?? 0, () => { this.ready = true; cx.notify(); });
       cx.notify();
     });
     this.handle = cx.focus_handle();
@@ -166,9 +168,9 @@ export default class Leader extends View {
       .h(this.winH || 10)
       .p(margin)
       .on_key_down((e, cx) => this.press(e, cx));
-    if (position === "bottom-right") return root.items_end().justify_end().child(box);
-    if (position === "right") return root.items_end().justify_center().child(box);
-    if (position === "center") return root.items_center().justify_center().child(box);
-    return root.items_center().justify_end().child(box);
+    if (position === "bottom-right") return root.items_end().justify_end().when(this.ready, el => el.child(box));
+    if (position === "right") return root.items_end().justify_center().when(this.ready, el => el.child(box));
+    if (position === "center") return root.items_center().justify_center().when(this.ready, el => el.child(box));
+    return root.items_center().justify_end().when(this.ready, el => el.child(box));
   }
 }
