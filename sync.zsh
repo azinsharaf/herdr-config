@@ -1,9 +1,9 @@
 #!/usr/bin/env zsh
-# Copy mods/ and layouts/ into the Herdr home. --watch re-copies on every save.
+# Copy mods/, layouts/, themes/ and backgrounds/ into the Herdr home. --watch re-copies on every save.
 set -u
 repo="${0:A:h}"
 dest="${HERDR_APP_HOME:-$HOME/.config/herdr-app}"
-dirs=(mods layouts themes)
+dirs=(mods layouts themes backgrounds)
 
 copy_all() {
   local d f rel
@@ -23,7 +23,7 @@ copy_all
 
 print "watching $repo (ctrl-c to stop)"
 if (( $+commands[inotifywait] )); then
-  inotifywait -m -r -q -e close_write,moved_to,create $repo/mods $repo/layouts 2>/dev/null |
+  inotifywait -m -r -q -e close_write,moved_to,create ${dirs:+$repo/$^dirs} 2>/dev/null |
     while read -r _; do
       sleep 0.2
       copy_all

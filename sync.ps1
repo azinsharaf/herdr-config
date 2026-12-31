@@ -1,9 +1,9 @@
-# Copy mods/, layouts/ and themes/ into the Herdr home. -Watch re-copies on every save.
+# Copy mods/, layouts/, themes/ and backgrounds/ into the Herdr home. -Watch re-copies on every save.
 param([switch]$Watch)
 $ErrorActionPreference = 'Stop'
 $repo = $PSScriptRoot
 $dest = if ($env:HERDR_APP_HOME) { $env:HERDR_APP_HOME } else { Join-Path $HOME '.config/herdr-app' }
-$dirs = 'mods', 'layouts', 'themes'
+$dirs = 'mods', 'layouts', 'themes', 'backgrounds'
 
 function Copy-One([string]$src) {
   $rel = [IO.Path]::GetRelativePath($repo, $src)
